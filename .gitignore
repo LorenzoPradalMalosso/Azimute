@@ -1,0 +1,26 @@
+# Configuração local e credenciais
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Dependências instaladas localmente
+/vendor/
+/node_modules/
+
+# Logs, cache e arquivos temporários
+*.log
+/logs/
+/.cache/
+/.phpunit.cache/
+/.phpunit.result.cache
+*.tmp
+*.swp
+*.swo
+
+# Configurações locais de editores e sistema
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
