@@ -55,30 +55,30 @@ textarea {
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
-    gap: 28px;
-    min-height: 102px;
-    padding: 18px 33px 17px;
+    gap: 24px;
+    min-height: 72px;
+    padding: 10px var(--page-x);
     background: rgba(255, 255, 255, 0.98);
-    border-top: 1px solid #222;
-    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid #e5eaf0;
+    box-shadow: 0 3px 14px rgba(1, 21, 48, 0.08);
 }
 
 .brand {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    min-width: 340px;
+    min-width: 0;
 }
 
 .brand-symbol {
-    width: 90px;
-    height: 90px;
+    width: 48px;
+    height: 48px;
     object-fit: contain;
 }
 
 .brand-wordmark {
-    width: 255px;
-    height: 72px;
+    width: 150px;
+    height: 44px;
     object-fit: cover;
     object-position: center 85%;
 }
@@ -87,15 +87,23 @@ textarea {
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: clamp(38px, 5vw, 72px);
-    font-size: 25px;
+    gap: clamp(24px, 3vw, 42px);
+    color: var(--azimute-navy);
+    font-size: 16px;
+    font-weight: 600;
 }
 
 .main-nav a {
     padding: 8px 0;
-    text-decoration: underline;
+    text-decoration: none;
     text-underline-offset: 4px;
     text-decoration-thickness: 1.5px;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+    color: var(--azimute-blue);
+    text-decoration: underline;
 }
 
 .btn {
@@ -130,9 +138,10 @@ textarea {
 }
 
 .header-login {
-    min-width: 148px;
-    min-height: 80px;
-    font-size: 25px;
+    min-width: 100px;
+    min-height: 44px;
+    padding: 9px 22px;
+    font-size: 16px;
 }
 
 .home-page {
@@ -695,21 +704,6 @@ form button {
 }
 
 @media (max-width: 1180px) {
-    .site-header {
-        grid-template-columns: auto 1fr;
-    }
-
-    .header-login {
-        justify-self: end;
-    }
-
-    .main-nav {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        justify-content: center;
-        gap: 42px;
-    }
-
     .hero-section {
         gap: 34px;
         padding-inline: clamp(28px, 4vw, 48px);
@@ -742,35 +736,6 @@ form button {
 }
 
 @media (max-width: 880px) {
-    .site-header {
-        min-height: 86px;
-        padding: 12px 20px;
-    }
-
-    .brand {
-        min-width: auto;
-    }
-
-    .brand-symbol {
-        width: 68px;
-        height: 68px;
-    }
-
-    .brand-wordmark {
-        width: 205px;
-        height: 58px;
-    }
-
-    .header-login {
-        min-width: 112px;
-        min-height: 56px;
-        font-size: 19px;
-    }
-
-    .main-nav {
-        font-size: 20px;
-    }
-
     .hero-section {
         grid-template-columns: 1fr;
         min-height: 0;
@@ -833,17 +798,18 @@ form button {
 
     .site-header {
         grid-template-columns: 1fr auto;
-        gap: 10px;
+        gap: 4px 10px;
+        padding: 8px 18px;
     }
 
     .brand-symbol {
-        width: 50px;
-        height: 50px;
+        width: 40px;
+        height: 40px;
     }
 
     .brand-wordmark {
-        width: 145px;
-        height: 42px;
+        width: 125px;
+        height: 36px;
     }
 
     .header-login {
@@ -854,9 +820,12 @@ form button {
     }
 
     .main-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: center;
         gap: 24px;
         overflow-x: auto;
-        font-size: 17px;
+        font-size: 15px;
     }
 
     .hero-section {
