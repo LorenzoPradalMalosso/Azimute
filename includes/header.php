@@ -2,6 +2,8 @@
     $scriptDir = trim(str_replace("\\", "/", dirname($_SERVER["SCRIPT_NAME"] ?? "")), "/");
     $basePath = basename($scriptDir) === "pages" ? "../" : "";
     $pageTitle = $pageTitle ?? "Azimute";
+    $stylesheetPath = __DIR__ . "/../assets/css/style.css";
+    $stylesheetVersion = is_file($stylesheetPath) ? hash_file("sha256", $stylesheetPath) : "1";
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -9,7 +11,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle) ?></title>
-    <link rel="stylesheet" href="<?= $basePath ?>assets/css/style.css">
+    <link rel="stylesheet" href="<?= $basePath ?>assets/css/style.css?v=<?= htmlspecialchars($stylesheetVersion, ENT_QUOTES, 'UTF-8') ?>">
 </head>
 <body>
     <header class="site-header">
